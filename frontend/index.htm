@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeBridge - Your Gateway to Impactful Donations</title>
+    <meta name="description" content="Make a difference today with HopeBridge. Donate securely to causes worldwide, join our panel of generous donors, and witness real change through transparent, effective giving.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous"/>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://thumbs.dreamstime.com/z/teamwork-charity-people-clipboard-smile-review-donations-tablet-inventory-social-responsibility-volunteers-group-369304486.jpg?ct=jpeg");
+            background-size: cover;
+            height:110vh;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card-hover:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .donate-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .donate-btn:hover {
+            transform: scale(1.1);
+            background-color: #fbbf24;
+            color: #000;
+        }
+        .donate-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .donate-btn:hover:before {
+            left: 100%;
+        }
+        .testimonials {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+            transition: width 0.5s ease-out;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+        .faq-answer {
+            display: none;
+            margin-top: 10px;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+        .faq-question {
+            cursor: pointer;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        #back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            cursor: pointer;
+            z-index: 999;
+            transition: background 0.3s;
+        }
+        #back-to-top:hover {
+            background: #059669;
+        }
+        .donation-item {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .clr{
+            color: black;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-700 to-blue-900 text-white shadow-lg sticky top-0 z-50 clr">
+        <nav class="container mx-auto px-4 py-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-hand-holding-heart text-3xl mr-2 text-yellow-400"></i>
+                <h1 class="text-2xl font-bold ">HopeBridge</h1>
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#about" class="hover:text-yellow-400 transition ">About</a></li>
+                <li><a href="#donate" class="hover:text-yellow-400 transition ">Donate</a></li>
+                <li><a href="#impact" class="hover:text-yellow-400 transition ">Impact</a></li> 
+                <li><a href="#faq" class="hover:text-yellow-400 transition ">FAQ</a></li>
+                <li><a href="#contact" class="hover:text-yellow-400 transition">Contact</a></li>
+            </ul>
+            <button id="menu-toggle" class="md:hidden focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-800 px-4 py-2">
+            <ul class="space-y-2">
+                <li><a href="#about" class="block py-2 hover:text-yellow-400">About</a></li>
+                <li><a href="#donate" class="block py-2 hover:text-yellow-400">Donate</a></li>
+                 <li><a href="#impact" class="block py-2 hover:text-yellow-400">Impact</a></li>
+                <li><a href="#faq" class="block py-2 hover:text-yellow-400">FAQ</a></li>
+                <li><a href="#contact" class="block py-2 hover:text-yellow-400">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-24 relative">
+        <div class="container mx-auto text-center px-4 relative z-10">
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 ">Every Donation builds a Better World</h2>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">Join thousands of generous supporters. Your contributions are secured, transparent, and directly impact lives. Partner with us to create lasting change.</p>
+            <button class="donate-btn bg-yellow-500 text-black py-4 px-10 rounded-full font-semibold text-lg shadow-2xl" onclick="document.getElementById('donate').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-heart mr-2"></i>Donate Now & Make Impact
+            </button>
+            <p class="text-sm mt-4 opacity-90">100% of donations go to vetted causes. Transparent & secure.</p>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-30"></div>
+    </section>
+
+    <!-- Campaign Progress -->
+    <section id="campaign" class="py-16 bg-gradient-to-br from-yellow-100 to-green-100">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-4xl font-bold mb-8 text-gray-800">Our Global Impact Campaign</h3>
+            <div class="bg-white rounded-xl p-8 shadow-2xl max-w-2xl mx-auto">
+                <div class="w-full bg-gray-200 rounded-full h-8 mb-4 overflow-hidden">
+                    <div class="progress-bar h-8 rounded-full transition-all duration-1000" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <p class="text-xl font-semibold" id="progress-text">$0 raised of $1,000,000 goal</p>
+                <p class="text-gray-600 mt-2">Help us reach our ambitious target to support 100,000+ people worldwide!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="md:order-2">
+                    <img src="https://thumbs.dreamstime.com/b/donate-concept-giving-donation-charity-give-help-donate-concept-giving-donation-charity-give-help-concept-119372770.jpg" alt="Joyful volunteers distributing food parcels in a community center with diverse people of all ages fostering happiness and community spirit in a warm inviting environment" class="w-full rounded-xl shadow-2xl">
+                </div>
+                <div class="md:order-1">
+                    <h3 class="text-4xl font-bold mb-6 text-gray-800">Our Mission: Bridging Generosity with Need</h3>
+                    <p class="text-lg text-gray-700 mb-4">Started 2025 HopeBridge has revolutionized charitable giving by connecting compassionate donors with verified global causes. Our expert panel ensures every dollar creates maximum impact.</p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="counter" data-target="50000">0</div>
+                            <p class="text-gray-600">Lives Changed</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="counter" data-target="200">0</div>
+                            <p class="text-gray-600">Partner Charities</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="counter" data-target="1000000">0</div>
+                            <p class="text-gray-600">Meals Provided</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="counter" data-target="500">0</div>
+                            <p class="text-gray-600">Schools Built</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+<section id="impact" class="py-20 bg-blue-50">
+  <div class="container mx-auto px-4 text-center">
+    <h3 class="text-4xl font-bold mb-12 text-gray-800">
+      See the difference we're making in communities around the world.
+    </h3>
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Education -->
+      <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition card-hover">
+        <div class="flex justify-center mb-4">
+          <i class="fas fa-graduation-cap text-5xl text-blue-600"></i>
+        </div>
+        <h4 class="text-xl font-semibold mb-2 text-gray-800">Education</h4>
+        <p class="text-3xl font-bold text-blue-700 mb-2">12,500+</p>
+        <p class="text-gray-600">Children receiving quality education</p>
+      </div>
+
+      <!-- Healthcare -->
+      <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition card-hover">
+        <div class="flex justify-center mb-4">
+          <i class="fas fa-stethoscope text-5xl text-green-600"></i>
+        </div>
+        <h4 class="text-xl font-semibold mb-2 text-gray-800">Healthcare</h4>
+        <p class="text-3xl font-bold text-green-700 mb-2">85,000+</p>
+        <p class="text-gray-600">Medical consultations provided</p>
+      </div>
+
+      <!-- Disaster Relief -->
+      <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition card-hover">
+        <div class="flex justify-center mb-4">
+          <i class="fas fa-hands-helping text-5xl text-orange-600"></i>
+        </div>
+        <h4 class="text-xl font-semibold mb-2 text-gray-800">Disaster Relief</h4>
+        <p class="text-3xl font-bold text-orange-700 mb-2">3,500+</p>
+        <p class="text-gray-600">Families supported during crises</p>
+      </div>
+
+      <!-- Environment -->
+      <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition card-hover">
+        <div class="flex justify-center mb-4">
+          <i class="fas fa-seedling text-5xl text-teal-600"></i>
+        </div>
+        <h4 class="text-xl font-semibold mb-2 text-gray-800">Environment</h4>
+        <p class="text-3xl font-bold text-teal-700 mb-2">250,000+</p>
+        <p class="text-gray-600">Trees planted for sustainable future</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Donate Section -->
+    <section id="donate" class="py-20 bg-gradient-to-br from-gray-100 to-blue-50">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-4xl font-bold mb-12 text-gray-800">Start Your Journey of Giving</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-xl card-hover">
+                    <i class="fas fa-hand-holding-usd text-5xl text-blue-600 mb-4"></i>
+                    <h4 class="text-2xl font-semibold mb-4">One-Time Gift</h4>
+                    <p class="text-gray-600 mb-6">Make an immediate impact with a single, secure donation to your chosen cause.</p>
+                    <button class="donate-btn bg-blue-600 text-white py-3 px-6 rounded-full font-semibold" onclick="openDonationModal('one-time')">Give Now</button>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-xl card-hover">
+                    <i class="fas fa-recycle text-5xl text-green-600 mb-4"></i>
+                    <h4 class="text-2xl font-semibold mb-4">Monthly Support</h4>
+                    <p class="text-gray-600 mb-6">Become a panel member with recurring donations for sustained, long-term change.</p>
+                    <button class="donate-btn bg-green-600 text-white py-3 px-6 rounded-full font-semibold" onclick="openDonationModal('monthly')">Monthly Plan</button>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-xl card-hover">
+                    <i class="fas fa-donate text-5xl text-purple-600 mb-4"></i>
+                    <h4 class="text-2xl font-semibold mb-4">Matched Donations</h4>
+                    <p class="text-gray-600 mb-6">Amplify your impact with corporate matching programs.</p>
+                    <button class="donate-btn bg-purple-600 text-white py-3 px-6 rounded-full font-semibold" onclick="openDonationModal('matching')">Double Impact</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Donation Feed -->
+    <section id="live-feed" class="py-16 bg-gradient-to-r from-green-200 to-blue-200">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold mb-8 text-center text-gray-800">Recent Generosity in Action</h3>
+            <div class="bg-white rounded-xl p-6 shadow-lg max-w-2xl mx-auto">
+                <ul id="donation-list" class="space-y-4"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h3 class="text-4xl font-bold mb-12 text-center text-gray-800">Got Questions? We've Got Answers</h3>
+            <div class="space-y-6">
+                <div>
+                    <div class="faq-question text-left" onclick="toggleFaq(this)">How can I be sure my donation is used effectively?</div>
+                    <div class="faq-answer">Our expert panel vets all partner organizations, and we provide detailed reports on how funds are allocated to ensure maximum impact.</div>
+                </div>
+                <div>
+                    <div class="faq-question text-left" onclick="toggleFaq(this)">Is my financial information secure?</div>
+                    <div class="faq-answer">Absolutely. We use bank-level encryption and never store sensitive payment information. All transactions are processed through certified secure gateways.</div>
+                </div>
+                <div>
+                    <div class="faq-question text-left" onclick="toggleFaq(this)">Can I modify or cancel my monthly donations?</div>
+                    <div class="faq-answer">Yes, you can update or stop your recurring donations at any time through your panel member dashboard or by contacting our support team.</div>
+                </div>
+                <div>
+                    <div class="faq-question text-left" onclick="toggleFaq(this)">Do you offer tax deductions?</div>
+                    <div class="faq-answer">Depending on your location and the cause, many donations are tax-deductible. You'll receive a receipt upon completion that shows eligibility.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials py-20 text-white">
+        <div class="container mx-auto px-4 text-center clr">
+            <h3 class="text-4xl font-bold mb-12">Stories of Transformative Generosity</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+               
+                
+      <div class="bg-blue-50 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+        
+        <h4 class="text-xl font-semibold mb-2 text-gray-800">Ravi Kumar</h4>
+        <p class="text-gray-600">
+          After losing his home in a flood, Ravi’s family found safety through our disaster relief program.
+          Today, they live in a rebuilt home with renewed hope for the future.
+        </p>
+      </div>
+
+      <div class="bg-blue-50 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+         <h4 class="text-xl font-semibold mb-2 text-gray-800">Meera Patel</h4>
+        <p class="text-gray-600">
+          Meera once lacked access to clean drinking water. With community wells funded by donations, 
+          her family now enjoys safe water every day, reducing disease and improving quality of life.
+        </p>
+      </div>
+
+       <div class="bg-blue-50 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+        <h4 class="text-xl font-semibold mb-2 text-gray-800">Anjali Sharma</h4>
+        <p class="text-gray-600">
+          Thanks to your support, Anjali received a scholarship to continue her education.
+          Today, she is pursuing her dream of becoming a doctor and giving back to her village.
+        </p>
+      </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-2xl font-bold mb-4">HopeBridge</h4>
+                    <p class="text-gray-300">Creating lasting change through generous hearts and innovative giving platforms.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="hover:text-yellow-400">About Us</a></li>
+                        <li><a href="#impact" class="hover:text-yellow-400">Our Impact</a></li> 
+                        <li><a href="#faq" class="hover:text-yellow-400">FAQs</a></li>
+                        <li><a href="#donate" class="hover:text-yellow-400">How to Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-yellow-400 text-2xl"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-yellow-400 text-2xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-yellow-400 text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-yellow-400 text-2xl"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Get Involved</h4>
+                    <p class="text-gray-300">Email: donors@hopebridge.org</p>
+                    <p class="text-gray-300">Phone: +91 9849365155</p>
+                    <button class="mt-4 bg-yellow-500 text-black py-2 px-4 rounded font-semibold hover:bg-yellow-400 transition" onclick="openDonationModal('one-time')">Join Us</button>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-700 text-center">
+                <p>© 2025 HopeBridge. Empowering Generosity Worldwide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" title="Back to top" onfocus="return false"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Donation Modal -->
+    <div id="donation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDonationModal()">&times;</span>
+            <h2 id="modal-title" class="text-3xl font-bold mb-6">Secure Your Donation</h2>
+            <form id="donation-form" onsubmit="handleDonation(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Donation Amount ($)</label>
+                    <input type="number" id="donation-amount" required class="w-full p-3 border rounded-lg" min="1">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Select Cause</label>
+                    <select name="cause" class="w-full p-3 border rounded-lg">
+                        <option>Education Access</option>
+                        <option>Disaster Relief</option>
+                        <option>Healthcare Support</option>
+                        <option>Environmental Protection</option>
+                    </select>
+                </div>
+                <div id="frequency-option" class="mb-4 hidden">
+                    <label class="block text-gray-700 mb-2">Frequency</label>
+                    <select id="frequency" class="w-full p-3 border rounded-lg">
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <input type="text" placeholder="Full Name" required class="p-3 border rounded-lg">
+                    <input type="email" placeholder="Email" required class="p-3 border rounded-lg">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Payment Method</label>
+                    <select class="w-full p-3 border rounded-lg">
+                        <option>Credit Card</option>
+                        <option>Debit Card</option>
+                        <option>Bank Transfer</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <input type="text" placeholder="Card Number" required class="p-3 border rounded-lg">
+                    <input type="text" placeholder="MM/YY" required class="p-3 border rounded-lg">
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <input type="text" placeholder="CVV" required class="p-3 border rounded-lg">
+                    <input type="text" placeholder="ZIP" required class="p-3 border rounded-lg">
+                </div>
+                <label class="flex items-center mb-4">
+                    <input type="checkbox" class="mr-2">
+                    Yes, I would like to receive updates on HopeBridge successes
+                </label>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Complete Donation</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Modal Controls
+        function openDonationModal(type) {
+            document.getElementById('donation-modal').style.display = 'flex';
+            document.getElementById('modal-title').textContent = type === 'one-time' ? 'One-Time Donation' : type === 'monthly' ? 'Monthly Donation' : 'Matched Donation';
+            if (type === 'monthly') {
+                document.getElementById('frequency-option').classList.remove('hidden');
+            }
+        }
+
+        function closeDonationModal() {
+            document.getElementById('donation-modal').style.display = 'none';
+            document.getElementById('donation-form').reset();
+        }
+
+        
+       async function handleDonation(event) {
+    event.preventDefault();
+
+    const amount = parseInt(document.getElementById('donation-amount').value);
+    const nameInput = event.target.querySelector('input[type="text"]:nth-of-type(1)');
+    const name = nameInput.value.trim() || 'Anonymous';
+    const cause = event.target.querySelector('select[name="cause"]').value;
+    const frequencySelect = document.getElementById('frequency');
+    const frequency = frequencySelect && !frequencySelect.parentElement.classList.contains('hidden') ? frequencySelect.value : null;
+
+    if (amount <= 0) {
+        alert('Please enter a valid donation amount.');
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/api/donate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, amount, cause, frequency })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            alert('Error: ' + (errorData.error || 'Failed to process donation.'));
+            return;
+        }
+
+        const data = await response.json();
+
+        // Update progress bar
+        const percentage = Math.min((data.currentRaised / data.goal) * 100, 100);
+        document.getElementById('progress-bar').style.width = `${percentage}%`;
+        document.getElementById('progress-text').textContent = `$${data.currentRaised.toLocaleString()} raised of $${data.goal.toLocaleString()} goal`;
+
+        // Update donation feed
+        const donationList = document.getElementById('donation-list');
+        donationList.innerHTML = '';
+        data.donations.forEach(d => {
+            const li = document.createElement('li');
+            li.classList.add('donation-item');
+            li.textContent = `${d.name} donated $${d.amount}`;
+            donationList.appendChild(li);
+        });
+
+        alert('Thank you for your generous donation! Your support means the world to those in need.');
+        closeDonationModal();
+    } catch (error) {
+        alert('An error occurred while processing your donation. Please try again later.');
+        console.error(error);
+    }
+}
+
+        // Live Donation Feed
+        const donationList = document.getElementById('donation-list');
+        function addDonationToFeed(name, amount) {
+            const li = document.createElement('li');
+            li.classList.add('donation-item');
+            li.textContent = `${name} donated $${amount}`;
+            donationList.appendChild(li);
+            if (donationList.children.length > 8) {
+                donationList.removeChild(donationList.firstChild);
+            }
+        }
+
+        // Progress Bar
+        let currentRaised = 65432;
+        const goal = 1000000;
+        function updateProgress(amount) {
+            currentRaised += parseInt(amount);
+            const percentage = Math.min((currentRaised / goal) * 100, 100);
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `$${currentRaised.toLocaleString()} raised of $${goal.toLocaleString()} goal`;
+        }
+
+        // Initialize Progress
+        window.addEventListener('load', () => {
+            updateProgress(0);
+            animateCounters();
+        });
+
+        // Animate Counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.dataset.target;
+                let count = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) {
+                        counter.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(count).toLocaleString();
+                    }
+                }, 30);
+            });
+        }
+
+        // FAQ Toggle
+        function toggleFaq(el) {
+            el.classList.toggle('bg-blue-100');
+            el.nextElementSibling.classList.toggle('show');
+        }
+
+        // Back to Top
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                document.getElementById('back-to-top').style.display = 'block';
+            } else {
+                document.getElementById('back-to-top').style.display = 'none';
+            }
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+
+        async function loadDonations() {
+    try {
+        const response = await fetch('http://localhost:3000/api/donations');
+        if (!response.ok) throw new Error('Failed to load donations');
+        const data = await response.json();
+
+        // Update progress bar
+        const percentage = Math.min((data.currentRaised / data.goal) * 100, 100);
+        document.getElementById('progress-bar').style.width = `${percentage}%`;
+        document.getElementById('progress-text').textContent = `$${data.currentRaised.toLocaleString()} raised of $${data.goal.toLocaleString()} goal`;
+
+        // Update donation feed
+        const donationList = document.getElementById('donation-list');
+        donationList.innerHTML = '';
+        data.donations.forEach(d => {
+            const li = document.createElement('li');
+            li.classList.add('donation-item');
+            li.textContent = `${d.name} donated $${d.amount}`;
+            donationList.appendChild(li);
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+window.addEventListener('load', () => {
+    loadDonations();
+    animateCounters();
+});
+
+        // Simulate initial donations for feed
+        setTimeout(() => addDonationToFeed('Alice', 100), 1000);
+        setTimeout(() => addDonationToFeed('Bob', 50), 3000);
+        setTimeout(() => addDonationToFeed('Charlie', 200), 5000);
+
+    </script>
+</body>
+</html>
+</content>
+</create_file>
